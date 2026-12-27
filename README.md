@@ -1,8 +1,8 @@
 # ASUS Battery Care (No MyASUS Required)
 
-A tiny (~16 KB), zero-dependency, single-file Windows utility to quickly toggle **ASUS Battery Care Mode (80% charge limit)** without installing MyASUS, Armoury Crate, or running any background service.
+A tiny (~20 KB), zero-dependency, single-file Windows utility to quickly toggle **ASUS Battery Care Mode (80% charge limit)** without installing MyASUS, Armoury Crate, or running any background service.
 
-一个极简（约 16 KB）、零依赖、单文件源码的 Windows 小工具，无需安装 MyASUS 或任何常驻后台服务，一键切换 **华硕电池保养模式（80% 充电上限）**。
+一个极简（约 20 KB）、零依赖、单文件源码的 Windows 小工具，无需安装 MyASUS 或任何常驻后台服务，一键切换 **华硕电池保养模式（80% 充电上限）**。
 
 ---
 
@@ -29,13 +29,13 @@ A tiny (~16 KB), zero-dependency, single-file Windows utility to quickly toggle 
 
 ## Quick Start / 快速使用
 
-### 1. Build from source / 从源码编译（无需安装任何开发工具）
+### 1. Download or Build / 直接下载或自行编译
 
-```powershell
-.\build.ps1
-```
-
-This uses Windows' built-in `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe` to produce `AsusBatteryCare.exe`.
+- **Download / 直接下载**：Grab the latest `AsusBatteryCare.exe` (built automatically by GitHub Actions) from [Releases](https://github.com/leozhaozheng/asus-battery-care/releases).
+- **Or build from source / 或从源码编译**（uses Windows' built-in `csc.exe`, zero dev tools needed）：
+  ```powershell
+  .\build.ps1
+  ```
 
 ### 2. Optional: Auto-apply on logon & Start Menu shortcut / 可选：配置开机自动恢复与开始菜单快捷方式
 

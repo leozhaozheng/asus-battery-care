@@ -1,0 +1,63 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build AsusBatteryCare.exe
+        shell: pwsh
+        run: |
+          .\build.ps1
+          $hash = (Get-FileHash -Algorithm SHA256 .\AsusBatteryCare.exe).Hash.ToLowerInvariant()
+          "$hash  AsusBatteryCare.exe" | Set-Content -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AsusBatteryCare-windows-x64
+          path: |
+            AsusBatteryCare.exe
+            SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $sha = (Get-Content SHA256SUMS.txt -Raw).Trim()
+          $lines = @(
+            "ASUS Battery Care $tag - built automatically by GitHub Actions from source.",
+            "",
+            "### Highlights",
+            '- **3 charging modes**: Battery Care (80%), One-Time Full Charge (100%, restores 80% next boot), Full Capacity (100%)',
+            '- **Bilingual UI (中文 / EN)**: One-click language toggle persisted in `state.ini`',
+            '- **High-DPI support**: Crisp layout on 150%-200% OLED displays',
+            '- **Silent CLI mode**: `80`, `100`, `temp100`, `toggle`, `--apply`',
+            '- **Auto-restore on logon**: Run `install.ps1` to register a logon task and Start Menu shortcut',
+            "",
+            "### Checksum (SHA-256)",
+            '```',
+            $sha,
+            '```'
+          )
+          $lines -join "`n" | Set-Content -Encoding utf8 release-notes.md
+          gh release create $tag AsusBatteryCare.exe SHA256SUMS.txt `
+            --title "$tag - ASUS Battery Care" `
+            --notes-file release-notes.md
