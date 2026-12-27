@@ -4,6 +4,12 @@ A tiny (~20 KB), zero-dependency, single-file Windows utility to quickly toggle 
 
 一个极简（约 20 KB）、零依赖、单文件源码的 Windows 小工具，无需安装 MyASUS 或任何常驻后台服务，一键切换 **华硕电池保养模式（80% 充电上限）**。
 
+## Screenshots / 界面预览
+
+| English | 中文 |
+| :---: | :---: |
+| ![English UI](assets/screenshot-en.png) | ![中文界面](assets/screenshot-zh.png) |
+
 ---
 
 ## Features / 功能特点
